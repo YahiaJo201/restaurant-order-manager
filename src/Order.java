@@ -42,7 +42,6 @@ public class Order {
         }
 
     }
-
     public boolean addItem(OrderItem item) {
         if (status == OrderStatus.COMPLETED) {
             System.out.println("Order has been completed");
