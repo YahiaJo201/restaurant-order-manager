@@ -37,24 +37,24 @@ public class Order {
 
     private void calculateTotal() {
         total = 0;
-            for (OrderItem item : items) {
+        for (OrderItem item : items) {
             total += item.calculateSubtotal();
         }
 
     }
-    public void addItem(OrderItem item) {
-        if (status == OrderStatus.COMPLETED){
+
+    public boolean addItem(OrderItem item) {
+        if (status == OrderStatus.COMPLETED) {
             System.out.println("Order has been completed");
-            return;
+            return false;
         }
-        else if (status == OrderStatus.CANCELLED){
+        if (status == OrderStatus.CANCELLED) {
             System.out.println("Order has been cancelled");
-            return;
+            return false;
         }
-        else {
-            items.add(item);
-            calculateTotal();
-        }
+        items.add(item);
+        calculateTotal();
+        return true;
     }
 
     public boolean removeItem(int menuItemId) {
@@ -70,7 +70,8 @@ public class Order {
         calculateTotal();
         return removed;
     }
-    public void displayOrder(){
+
+    public void displayOrder() {
         System.out.println("Order ID: " + orderId);
         System.out.println("Customer Name: " + customerName);
         System.out.println("Status: " + status);
@@ -83,6 +84,7 @@ public class Order {
         }
         System.out.println("Total Price: " + total);
     }
+
     public void updateStatus(OrderStatus newStatus) {
         this.status = newStatus;
     }
