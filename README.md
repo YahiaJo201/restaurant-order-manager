@@ -61,7 +61,7 @@ restaurant-order-manager/
 Requirements: JDK 17 or newer.
 
 ```bash
-git clone https://github.com/<your-username>/restaurant-order-manager.git
+git clone https://github.com/YahiaJo201/restaurant-order-manager.git
 cd restaurant-order-manager
 javac -d out src/*.java
 java -cp out Main
