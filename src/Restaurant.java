@@ -112,4 +112,20 @@ public class Restaurant {
         return true;
     }
 
+    public boolean addOrderToKitchenQueue(int orderId){
+        Order order = findOrder(orderId);
+        if (order == null) {
+            System.out.println("No order found with ID " + orderId);
+            return false;
+        }
+        if(order.getStatus() != OrderStatus.PENDING){
+            System.out.println("Only PENDING orders can be added to the kitchen queue. "
+                    + "Current status: " + order.getStatus());
+            return false;
+        }
+        kitchenQueue.add(order);
+        order.updateStatus(OrderStatus.IN_KITCHEN);
+        return true;
+    }
+
 }
