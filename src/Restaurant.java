@@ -128,4 +128,69 @@ public class Restaurant {
         return true;
     }
 
+
+    public boolean processNextOrder(){
+        if(kitchenQueue.isEmpty()){
+            System.out.println("No kitchen orders found.");
+            return false;
+        }
+        Order order = kitchenQueue.peek();
+        if(order.getItems().isEmpty()){
+            System.out.println("This order has no items and cannot be processed.");
+            return false;
+        }
+        kitchenQueue.poll();
+        order.updateStatus(OrderStatus.COMPLETED);
+        completedOrders.put(order.getOrderId(), order);
+        return true;
+    }
+
+    public void searchOrder(int orderId) {
+        Order order = findOrder(orderId);
+        if (order == null) {
+            System.out.println("No order found with ID " + orderId);
+            return;
+        }
+        order.displayOrder();
+    }
+
+    public void checkOrderStatus(int orderId) {
+        Order order = findOrder(orderId);
+        if (order == null) {
+            System.out.println("No order found with ID " + orderId);
+            return;
+        }
+        System.out.println("Order " + orderId + " status: " + order.getStatus());
+    }
+
+    public void displayCompletedOrders() {
+        if (completedOrders.isEmpty()) {
+            System.out.println("No completed orders yet.");
+            return;
+        }
+        for (Order order : completedOrders.values()) {
+            order.displayOrder();
+            System.out.println("-------------------");
+        }
+    }
+    public boolean cancelOrder(int orderId) {
+        Order order = findOrder(orderId);
+        if (order == null) {
+            System.out.println("No order found with ID " + orderId);
+            return false;
+        }
+        if (order.getStatus() == OrderStatus.COMPLETED) {
+            System.out.println("A completed order cannot be cancelled.");
+            return false;
+        }
+        if (order.getStatus() == OrderStatus.CANCELLED) {
+            System.out.println("This order is already cancelled.");
+            return false;
+        }
+        if (order.getStatus() == OrderStatus.IN_KITCHEN) {
+            kitchenQueue.remove(order);
+        }
+        order.updateStatus(OrderStatus.CANCELLED);
+        return true;
+    }
 }
