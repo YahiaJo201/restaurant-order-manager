@@ -71,7 +71,7 @@ public class Order {
     }
 
     public void displayOrder() {
-        System.out.println("Order ID: " + orderId);
+        System.out.println("Order ID: " + this.orderId);
         System.out.println("Customer Name: " + customerName);
         System.out.println("Status: " + status);
         if (items.isEmpty()) {

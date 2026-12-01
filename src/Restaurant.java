@@ -48,7 +48,61 @@ public class Restaurant {
             System.out.println(item);
         }
     }
-    public boolean displayOrder(int id) {
+    public void displayOrder(int orderId) {
+        Order order = findOrder(orderId);
+        if (order == null) {
+            System.out.println("No order found with ID " + orderId);
+            return;
+        }
+        order.displayOrder();
+    }
+
+    private Order findOrder(int orderId){
+        if(orders.containsKey(orderId)){
+            return orders.get(orderId);
+        }
+        return null;
+    }
+
+    public boolean createOrder(int orderId , String customerName){
+        if(findOrder(orderId) != null){
+            System.out.println("An order with ID " + orderId + " already exists.");
+            return false;
+        }
+        Order order = new Order(orderId, customerName);
+        orders.put(orderId, order);
+        return true;
+    }
+
+     public boolean addItemToOrder(int orderId , int menuItemId ,int quantity){
+        Order order = findOrder(orderId);
+        if(order == null){
+            System.out.println("No order found with ID " + orderId);
+            return false;
+        }
+        MenuItem item = findMenuItem(menuItemId);
+        if (item == null) {
+            System.out.println("No menu item found with ID " + menuItemId);
+            return false;
+        }
+        if (quantity <= 0) {
+            System.out.println("Quantity must be greater than zero.");
+            return false;
+        }
+        return order.addItem(new OrderItem(item, quantity));
+
+     }
+
+    public boolean removeItemFromOrder(int orderId, int menuItemId) {
+        Order order = findOrder(orderId);
+        if (order == null) {
+            System.out.println("No order found with ID " + orderId);
+            return false;
+        }
+        return order.removeItem(menuItemId);
+    }
+
+    public boolean searchMenuItem(int id) {
         MenuItem item = findMenuItem(id);
         if (item == null) {
             System.out.println("No menu item found with ID " + id);
